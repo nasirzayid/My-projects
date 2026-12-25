@@ -1,5 +1,0 @@
-opencv-contrib-python
-mediapipe>=1.5
-numpy
-pycaw
-comtypes
