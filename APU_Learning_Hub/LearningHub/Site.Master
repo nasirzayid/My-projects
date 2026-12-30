@@ -1,0 +1,247 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="LearningHub.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - APU Digital Learning Hub</title>
+    
+    <asp:PlaceHolder ID="head" runat="server">
+        <script src="<%= ResolveUrl("~/Scripts/modernizr-2.8.3.js") %>"></script>
+    </asp:PlaceHolder>
+    
+    <link href="<%= ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
+    
+    <!-- External CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    
+    <!-- Internal CSS -->
+    <style>
+        :root {
+            --apu-primary: #003366;
+            --apu-secondary: #0066CC;
+            --apu-accent: #00CCFF;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .navbar-apu {
+            background: linear-gradient(90deg, var(--apu-primary) 0%, var(--apu-secondary) 100%);
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .navbar-apu .navbar-brand, .navbar-apu .nav > li > a {
+            color: white !important;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, var(--apu-primary), var(--apu-secondary), var(--apu-accent));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .btn-apu {
+            background: linear-gradient(90deg, var(--apu-secondary), var(--apu-accent));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .btn-apu:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+        .footer-apu {
+            background: var(--apu-primary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        /* --- Premium UI Utilities --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07) !important;
+        }
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--apu-primary), var(--apu-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        .badge-premium {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+        /* High-End Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(135deg, #0d6efd, #0dcaf0); 
+            border-radius: 10px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #0056b3; }
+
+        /* Smooth Page Entry */
+        body {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.8) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server" EnablePageMethods="true">
+            <Scripts>
+                <asp:ScriptReference Path="~/Scripts/jquery-3.7.0.min.js" />
+                <asp:ScriptReference Path="~/Scripts/bootstrap.min.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Path="~/Scripts/WebForms/WebParts.js" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-inverse navbar-fixed-top navbar-apu nav-blur">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" runat="server" href='<%# Session["UserId"] == null ? "~/" : (Session["Role"].ToString() == "Admin" ? "~/Admin/Dashboard.aspx" : (Session["Role"].ToString() == "Tutor" ? "~/Tutor/Dashboard.aspx" : "~/Student/Dashboard.aspx")) %>'>
+                        <i class="fas fa-graduation-cap"></i> APU Digital Learning Hub
+                    </a>
+                </div>
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <% if (Session["UserId"] != null) { %>
+                            <% if (Session["Role"].ToString() == "Student") { %>
+                                <li><a runat="server" href="~/Student/Dashboard.aspx">Dashboard</a></li>
+                                <li><a runat="server" href="~/Student/Resources.aspx">Resources</a></li>
+                                <li><a runat="server" href="~/Student/Library.aspx">Library</a></li>
+                                <li><a runat="server" href="~/Student/BookTutor.aspx">Tutors</a></li>
+                                <li><a runat="server" href="~/Student/CareerCenter.aspx">Careers</a></li>
+                                <li><a runat="server" href="~/Student/Support.aspx">Support</a></li>
+                            <% } else if (Session["Role"].ToString() == "Tutor") { %>
+                                <li><a runat="server" href="~/Tutor/Dashboard.aspx">Dashboard</a></li>
+                                <li><a runat="server" href="~/Tutor/BookingRequests.aspx">Requests</a></li>
+                                <li><a runat="server" href="~/Tutor/Availability.aspx">Availability</a></li>
+                                <li><a runat="server" href="~/Tutor/Support.aspx">Support</a></li>
+                            <% } else if (Session["Role"].ToString() == "Admin") { %>
+                                <li><a runat="server" href="~/Admin/Dashboard.aspx">Admin Panel</a></li>
+                                <li><a runat="server" href="~/Admin/SupportDesk.aspx">Support Desk</a></li>
+                            <% } %>
+                        <% } else { %>
+                            <li><a runat="server" href='<%# Session["UserId"] == null ? "~/" : (Session["Role"].ToString() == "Admin" ? "~/Admin/Dashboard.aspx" : (Session["Role"].ToString() == "Tutor" ? "~/Tutor/Dashboard.aspx" : "~/Student/Dashboard.aspx")) %>'>Home</a></li>
+                            <li><a runat="server" href="~/About.aspx">About</a></li>
+                            <li><a runat="server" href="~/PublicResources.aspx">Resources</a></li>
+                        <% } %>
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                        <% if (Session["UserId"] != null) { %>
+                            <li><a runat="server" href="~/Messages.aspx"><i class="fas fa-envelope"></i> Messages</a></li>
+                            <li><a runat="server" href="~/Profile.aspx"><i class="fas fa-user"></i> Profile</a></li>
+                            <li>
+                                <asp:HyperLink runat="server" NavigateUrl="~/Logout.aspx" CssClass="btn btn-link navbar-btn logout-nav-btn" style="color: white !important; text-decoration: none !important;">
+                                    <i class="fas fa-sign-out-alt"></i> Logout (<%: Session["FullName"] %>)
+                                </asp:HyperLink>
+                            </li>
+                        <% } else { %>
+                            <li><a runat="server" href="~/Login.aspx">Login</a></li>
+                            <li><a runat="server" href="~/Register.aspx" class="btn btn-apu navbar-btn" style="margin-top: 8px; padding: 8px 20px;">Register</a></li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container body-content" style="margin-top: 60px;">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer class="footer-apu">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-university"></i> APU Digital Learning Hub</h5>
+                            <p>Empowering students through collaborative learning.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Quick Links</h5>
+                            <ul class="list-unstyled">
+                                <li><a runat="server" href="~/About.aspx" style="color: white;">About Us</a></li>
+                                <li><a runat="server" href="~/PublicResources.aspx" style="color: white;">Resources</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Contact</h5>
+                            <p><i class="fas fa-envelope"></i> support@apu.edu.my</p>
+                            <p><i class="fas fa-phone"></i> +60 3-8996 1000</p>
+                        </div>
+                    </div>
+                    <div class="text-center" style="margin-top: 20px;">
+                        <p>&copy; <%: DateTime.Now.Year %> - Asia Pacific University of Technology & Innovation</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </form>
+    
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>

@@ -47,7 +47,7 @@ ASP.NET Web Forms (.NET Framework), SQL Server LocalDB, Bootstrap 5, jQuery, GSA
 
 You need Windows and Visual Studio with the **ASP.NET and web development** workload.
 
-1. Open `assignment project.slnx` in Visual Studio and restore the NuGet packages.
+1. Open `LearningHub.slnx` in Visual Studio and restore the NuGet packages.
 2. In `App_Data`, add a new SQL Server Database named `Database1.mdf`, then run `Schema.sql` on it.
 3. For the AI features, copy `Secrets.config.example` to `Secrets.config` and add your own Groq or Gemini key.
 4. Press **F5**. Demo accounts are created on first run and can be filled in from the login page.
