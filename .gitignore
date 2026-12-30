@@ -1,0 +1,4 @@
+# Hand model, downloaded automatically on first run
+hand_landmarker.task
+hand_landmarker.task.part
+__pycache__/

@@ -8,7 +8,15 @@ Control the mouse with your hand through a webcam.
 - **Index finger up:** move the cursor
 - **Index and middle fingers up, pinched together:** click
 
-**Built with:** Python, OpenCV, NumPy, AutoPy
+**Built with:** Python, OpenCV, MediaPipe, NumPy, AutoPy
+
+**Run it:**
+```
+cd AI_Virtual_Mouse
+pip install -r requirements.txt
+python AiVirtualMouse.py
+```
+Press Ctrl + C in the terminal to stop. The first run downloads the hand tracking model, so you need internet.
 
 ## 2. Gesture Volume and Brightness Control
 Change your computer's volume and brightness by moving your thumb and index finger apart.
@@ -19,7 +27,15 @@ Change your computer's volume and brightness by moving your thumb and index fing
 - **Pinky up:** lock the level
 - **Q:** quit
 
-**Built with:** Python, OpenCV, NumPy, pycaw, screen-brightness-control (Windows)
+**Built with:** Python, OpenCV, MediaPipe, NumPy, pycaw, screen-brightness-control (Windows)
+
+**Run it:**
+```
+cd Gesture_Volume_Control
+pip install -r requirements.txt
+python volume_control.py
+```
+The first run downloads the hand tracking model, so you need internet.
 
 ## 3. Christmas Warrior (G13 group assignment)
 A 2D platform game with three levels. Jack must save Santa's village from invading monsters.
