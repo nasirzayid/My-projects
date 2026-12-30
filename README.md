@@ -1,6 +1,6 @@
 # My Projects
 
-Python projects in computer vision and game development, by Nasir Zayid, AI student.
+Projects in computer vision, game development and web development, by Nasir Zayid, AI student.
 
 ## 1. AI Virtual Mouse
 Control the mouse with your hand through a webcam.
@@ -50,3 +50,10 @@ python Level1.py
 ```
 
 **Controls:** A/D or arrow keys to move, Space to jump, X or F to attack, P to pause
+
+## 4. APU Digital Learning Hub
+A web platform where students study with AI quizzes and flashcards, book tutors and join live video sessions. It has separate areas for students, tutors and admins.
+
+**Built with:** C#, ASP.NET Web Forms, SQL Server, HTML, CSS, JavaScript, Bootstrap
+
+[See the full description and setup steps](APU_Learning_Hub/README.md)

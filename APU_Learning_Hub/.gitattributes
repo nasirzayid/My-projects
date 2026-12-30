@@ -1,0 +1,3 @@
+**/Scripts/** linguist-vendored
+**/Content/bootstrap* linguist-vendored
+*.designer.cs linguist-generated

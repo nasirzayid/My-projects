@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+packages/
+*.user
+Secrets.config
+*.mdf
+*.ldf
+Uploads/

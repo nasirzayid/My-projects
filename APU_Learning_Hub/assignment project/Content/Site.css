@@ -1,0 +1,131 @@
+﻿/* APU Digital Learning Hub Global Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --apu-blue: #003366;
+    --apu-red: #cc0000;
+    --apu-link: #0066cc;
+    --apu-bg: #f4f7f6;
+    --apu-card-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    --secondary-blue: #004d99;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--apu-bg);
+    color: #333;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.navbar-apu {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 15px 0;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.8)), 
+                url('https://www.apu.edu.my/sites/default/files/apu_campus_3.jpg'); /* Simulated background */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    border-radius: 0 0 50% 50% / 20px;
+}
+
+.btn-apu {
+    background-color: var(--apu-red);
+    color: white;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+}
+
+.btn-apu:hover {
+    background-color: #990000;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(204, 0, 0, 0.3);
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--apu-card-shadow);
+    border: none;
+    margin-bottom: 30px;
+    transition: all 0.3s;
+}
+
+.card-hover:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+.footer-apu {
+    background-color: var(--apu-blue);
+    color: white;
+    padding: 40px 0 20px;
+    margin-top: 50px;
+}
+
+/* Form Controls */
+.form-control {
+    border-radius: 10px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    box-shadow: none !important;
+    max-width: none !important; /* Overriding default ASP.NET behavior */
+}
+
+.form-control:focus {
+    border-color: var(--apu-blue);
+}
+
+/* GridView Modernization */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table tr {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.table td, .table th {
+    border: none;
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: transparent;
+    color: #666;
+    font-weight: 600;
+}
+
+.status-pending { color: #856404; background: #fff3cd; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; }
+.status-accepted { color: #155724; background: #d4edda; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; }
+.status-rejected { color: #721c24; background: #f8d7da; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; }
+.status-completed { color: #004085; background: #cce5ff; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; }
+
+/* Animations */
+.animate-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
